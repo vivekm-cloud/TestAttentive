@@ -1,0 +1,10 @@
+framework module ATTNSDKFramework {
+  umbrella header "ATTNSDKFramework.h"
+  export *
+  module * { export * }
+}
+
+module ATTNSDKFramework.Swift {
+  header "ATTNSDKFramework-Swift.h"
+  requires objc
+}

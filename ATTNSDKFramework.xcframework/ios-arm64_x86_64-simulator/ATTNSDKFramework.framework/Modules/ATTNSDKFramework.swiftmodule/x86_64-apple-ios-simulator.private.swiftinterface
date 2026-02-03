@@ -1,0 +1,368 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.1 effective-5.10 (swiftlang-6.2.1.4.8 clang-1700.4.4.1)
+// swift-module-flags: -target x86_64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name ATTNSDKFramework
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.1
+@_exported import ATTNSDKFramework
+import Foundation
+import Swift
+import UIKit
+import UserNotifications
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os
+@objc(ATTNCustomEvent) final public class ATTNCustomEvent : ObjectiveC.NSObject, ATTNSDKFramework.ATTNEvent {
+  @objc final public let type: Swift.String
+  @objc final public let properties: [Swift.String : Swift.String]
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(initWithType:properties:) public init?(type: Swift.String, properties: [Swift.String : Swift.String])
+  #endif
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ATTNCreativeTriggerStatus : ObjectiveC.NSObject {
+  @objc public static let opened: Swift.String
+  @objc public static let closed: Swift.String
+  @objc public static let notOpened: Swift.String
+  @objc public static let notClosed: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum ATTNSDKMode : Swift.String {
+  case debug
+  case production
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNEventRequest) final public class ATTNEventRequest : ObjectiveC.NSObject {
+  @objc final public var metadata: [Swift.String : Any]
+  @objc final public let eventNameAbbreviation: Swift.String
+  @objc final public var deeplink: Swift.String?
+  @objc(initWithMetadata:eventNameAbbreviation:) public init(metadata: [Swift.String : Any], eventNameAbbreviation: Swift.String)
+  @objc deinit
+}
+public enum ATTNEventType : Swift.String, Swift.Codable {
+  case purchase
+  case addToCart
+  case productView
+  case mobileCustomEvent
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct ATTNIdentifiers : Swift.Codable {
+  public let encryptedEmail: Swift.String?
+  public let encryptedPhone: Swift.String?
+  public let otherIdentifiers: [[Swift.String : Swift.String]]?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(encryptedEmail: Swift.String? = nil, encryptedPhone: Swift.String? = nil, otherIdentifiers: [[Swift.String : Swift.String]]? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNProduct : Swift.Codable {
+  public let productId: Swift.String
+  public let variantId: Swift.String?
+  public let name: Swift.String
+  public let variantName: Swift.String?
+  public let imageUrl: Swift.String?
+  public let categories: [Swift.String]?
+  public let price: Swift.String
+  public let quantity: Swift.Int
+  public let productUrl: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(productId: Swift.String, variantId: Swift.String? = nil, name: Swift.String, variantName: Swift.String? = nil, imageUrl: Swift.String? = nil, categories: [Swift.String]? = nil, price: Swift.String, quantity: Swift.Int, productUrl: Swift.String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNCartPayload : Swift.Codable {
+  public let cartId: Swift.String?
+  public let cartTotal: Swift.String?
+  public let cartCoupon: Swift.String?
+  public let cartDiscount: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(cartId: Swift.String? = nil, cartTotal: Swift.String? = nil, cartCoupon: Swift.String? = nil, cartDiscount: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(from legacyCart: ATTNSDKFramework.ATTNCart?, total: Swift.String? = nil, discount: Swift.String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNAddToCartMetadata : Swift.Codable {
+  public let eventType: Swift.String
+  public let product: ATTNSDKFramework.ATTNProduct
+  public let currency: Swift.String
+  public init(product: ATTNSDKFramework.ATTNProduct, currency: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNProductViewMetadata : Swift.Codable {
+  public let eventType: Swift.String
+  public let product: ATTNSDKFramework.ATTNProduct
+  public let currency: Swift.String
+  public init(product: ATTNSDKFramework.ATTNProduct, currency: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNPurchaseMetadata : Swift.Codable {
+  public let eventType: Swift.String
+  public let orderId: Swift.String
+  public let currency: Swift.String
+  public let orderTotal: Swift.String
+  public let cart: ATTNSDKFramework.ATTNCartPayload?
+  public let products: [ATTNSDKFramework.ATTNProduct]
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(orderId: Swift.String, currency: Swift.String, orderTotal: Swift.String, cart: ATTNSDKFramework.ATTNCartPayload? = nil, products: [ATTNSDKFramework.ATTNProduct])
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNMobileCustomEventMetadata : Swift.Codable {
+  public let eventType: Swift.String
+  public let customProperties: [Swift.String : Swift.String]?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(customProperties: [Swift.String : Swift.String]? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNGenericMetadata : Swift.Codable {
+  public let identity: [Swift.String : Swift.String]?
+  public let productCatalog: [Swift.String : Swift.String]?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(identity: [Swift.String : Swift.String]? = nil, productCatalog: [Swift.String : Swift.String]? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ATTNBaseEvent<M> : Swift.Codable where M : Swift.Decodable, M : Swift.Encodable {
+  public let visitorId: Swift.String
+  public let version: Swift.String
+  public let attentiveDomain: Swift.String
+  public let locationHref: Swift.String?
+  public let referrer: Swift.String
+  public let eventType: ATTNSDKFramework.ATTNEventType
+  public let timestamp: Swift.String
+  public let identifiers: ATTNSDKFramework.ATTNIdentifiers
+  public let eventMetadata: M
+  public let genericMetadata: ATTNSDKFramework.ATTNGenericMetadata?
+  public let sourceType: Swift.String
+  public let appSdk: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(visitorId: Swift.String, version: Swift.String, attentiveDomain: Swift.String, locationHref: Swift.String? = nil, referrer: Swift.String, eventType: ATTNSDKFramework.ATTNEventType, timestamp: Swift.String, identifiers: ATTNSDKFramework.ATTNIdentifiers, eventMetadata: M, genericMetadata: ATTNSDKFramework.ATTNGenericMetadata? = nil, sourceType: Swift.String = "mobile", appSdk: Swift.String = "iOS")
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNPrice) final public class ATTNPrice : ObjectiveC.NSObject {
+  @objc final public let price: Foundation.NSDecimalNumber
+  @objc final public let currency: Swift.String
+  @objc(initWithPrice:currency:) public init(price: Foundation.NSDecimalNumber, currency: Swift.String)
+  @objc deinit
+}
+@objc public protocol ATTNEvent : ObjectiveC.NSObjectProtocol {
+}
+@objc(ATTNItem) final public class ATTNItem : ObjectiveC.NSObject {
+  @objc final public let productId: Swift.String
+  @objc final public let productVariantId: Swift.String
+  @objc final public let price: ATTNSDKFramework.ATTNPrice
+  @objc final public var quantity: Swift.Int
+  @objc final public var productImage: Swift.String?
+  @objc final public var name: Swift.String?
+  @objc final public var category: Swift.String?
+  @objc(initWithProductId:productVariantId:price:) public init(productId: Swift.String, productVariantId: Swift.String, price: ATTNSDKFramework.ATTNPrice)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ATTNUserIdentity) final public class ATTNUserIdentity : ObjectiveC.NSObject {
+  @objc final public var identifiers: [Swift.String : Any] {
+    @objc get
+    @objc set
+  }
+  @objc final public var visitorId: Swift.String
+  @objc override convenience dynamic public init()
+  @objc(initWithIdentifiers:) public init(identifiers: [Swift.String : Any])
+  @objc final public func clearUser()
+  @objc final public func mergeIdentifiers(_ newIdentifiers: [Swift.String : Any])
+  @objc deinit
+}
+public enum ATTNEventData {
+  case addToCart(product: ATTNSDKFramework.ATTNProduct, currency: Swift.String)
+  case productView(product: ATTNSDKFramework.ATTNProduct, currency: Swift.String)
+  case purchase(orderId: Swift.String, currency: Swift.String, orderTotal: Swift.String, cart: ATTNSDKFramework.ATTNCartPayload?, products: [ATTNSDKFramework.ATTNProduct])
+  case customEvent(customProperties: [Swift.String : Swift.String]?)
+}
+@objc(ATTNEventTracker) final public class ATTNEventTracker : ObjectiveC.NSObject {
+  @objc(initWithSdk:) public init(sdk: ATTNSDKFramework.ATTNSDK)
+  @objc(setupWithSdk:) public static func setup(with sdk: ATTNSDKFramework.ATTNSDK)
+  @available(swift, deprecated: 0.6, message: "Please use record(event: ATTNEvent) instead.")
+  @objc(recordEvent:) final public func record(_ event: any ATTNSDKFramework.ATTNEvent)
+  final public func record(event: any ATTNSDKFramework.ATTNEvent)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static func sharedInstance() -> ATTNSDKFramework.ATTNEventTracker?
+  #endif
+  final public func recordEvent(_ eventData: ATTNSDKFramework.ATTNEventData)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNPurchaseEvent) public class ATTNPurchaseEvent : ObjectiveC.NSObject, ATTNSDKFramework.ATTNEvent {
+  @objc final public let items: [ATTNSDKFramework.ATTNItem]
+  @objc final public let order: ATTNSDKFramework.ATTNOrder
+  @objc public var cart: ATTNSDKFramework.ATTNCart?
+  @objc(initWithItems:order:) public init(items: [ATTNSDKFramework.ATTNItem], order: ATTNSDKFramework.ATTNOrder)
+  @objc deinit
+}
+public typealias ATTNAPICallback = (Foundation.Data?, Foundation.URL?, Foundation.URLResponse?, (any Swift.Error)?) -> Swift.Void
+public enum ATTNError : Swift.Error {
+  case sdkNotInitialized
+  case missingContactInfo
+  case geoDomainUnavailable
+  case badURL
+  public static func == (a: ATTNSDKFramework.ATTNError, b: ATTNSDKFramework.ATTNError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+extension ATTNSDKFramework.ATTNError : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNProductViewEvent) final public class ATTNProductViewEvent : ObjectiveC.NSObject, ATTNSDKFramework.ATTNEvent {
+  @objc final public let items: [ATTNSDKFramework.ATTNItem]
+  @objc final public var deeplink: Swift.String?
+  @objc(initWithItems:) convenience public init(items: [ATTNSDKFramework.ATTNItem])
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(initWithItems:deeplink:) public init(items: [ATTNSDKFramework.ATTNItem], deeplink: Swift.String?)
+  #endif
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ATTNCart) final public class ATTNCart : ObjectiveC.NSObject {
+  @objc final public var cartId: Swift.String?
+  @objc final public var cartCoupon: Swift.String?
+  @objc override dynamic public init()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(cartId: Swift.String? = nil, cartCoupon: Swift.String? = nil)
+  #endif
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNAddToCartEvent) final public class ATTNAddToCartEvent : ObjectiveC.NSObject, ATTNSDKFramework.ATTNEvent {
+  @objc final public let items: [ATTNSDKFramework.ATTNItem]
+  @objc final public var deeplink: Swift.String?
+  @objc(initWithItems:) convenience public init(items: [ATTNSDKFramework.ATTNItem])
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(initWithItems:deeplink:) public init(items: [ATTNSDKFramework.ATTNItem], deeplink: Swift.String?)
+  #endif
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ATTNIdentifierType : ObjectiveC.NSObject {
+  @objc public static let clientUserId: Swift.String
+  @objc public static let phone: Swift.String
+  @objc public static let email: Swift.String
+  @objc public static let shopifyId: Swift.String
+  @objc public static let klaviyoId: Swift.String
+  @objc public static let customIdentifiers: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension Foundation.NSNotification.Name {
+  public static let ATTNSDKDeepLinkReceived: Foundation.Notification.Name
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(ATTNOrder) final public class ATTNOrder : ObjectiveC.NSObject {
+  @objc final public var orderId: Swift.String
+  @objc(initWithOrderId:) public init(orderId: Swift.String)
+  @objc deinit
+}
+public typealias ATTNCreativeTriggerCompletionHandler = (Swift.String) -> Swift.Void
+public enum ATTNSDKError : Swift.Error {
+  case initializationFailed
+  case missingPushToken
+  public static func == (a: ATTNSDKFramework.ATTNSDKError, b: ATTNSDKFramework.ATTNSDKError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc(ATTNSDK) final public class ATTNSDK : ObjectiveC.NSObject {
+  @objc final public var skipFatigueOnCreative: Swift.Bool
+  public init(domain: Swift.String, mode: ATTNSDKFramework.ATTNSDKMode)
+  @objc(initWithDomain:) convenience public init(domain: Swift.String)
+  @available(swift, deprecated: 0.6, message: "Please use init(domain: String, mode: ATTNSDKMode) instead.")
+  @objc(initWithDomain:mode:) convenience public init(domain: Swift.String, mode: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func initialize(domain: Swift.String, mode: ATTNSDKFramework.ATTNSDKMode = .production, completion: @escaping (Swift.Result<ATTNSDKFramework.ATTNSDK, any Swift.Error>) -> Swift.Void)
+  #endif
+  @objc(identify:) final public func identify(_ userIdentifiers: [Swift.String : Any])
+  @objc(trigger:) final public func trigger(_ view: UIKit.UIView)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(trigger:handler:) final public func trigger(_ view: UIKit.UIView, handler: ATTNSDKFramework.ATTNCreativeTriggerCompletionHandler?)
+  #endif
+  @objc(trigger:creativeId:) final public func trigger(_ view: UIKit.UIView, creativeId: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(trigger:creativeId:handler:) final public func trigger(_ view: UIKit.UIView, creativeId: Swift.String, handler: ATTNSDKFramework.ATTNCreativeTriggerCompletionHandler?)
+  #endif
+  @objc(clearUser) final public func clearUser()
+  @objc(updateDomain:) final public func update(domain: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(registerForPushNotificationsWithCompletion:) final public func registerForPushNotifications(completion: ((Swift.Bool, (any Swift.Error)?) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(registerDeviceToken:authorizationStatus:callback:) final public func registerDeviceToken(_ deviceToken: Foundation.Data, authorizationStatus: UserNotifications.UNAuthorizationStatus, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  @objc(registerForPushFailed:) final public func failedToRegisterForPush(_ error: any Swift.Error)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(registerAppEvents:pushToken:subscriptionStatus:transport:callback:) final public func registerAppEvents(_ events: [[Swift.String : Any]], pushToken: Swift.String, subscriptionStatus: Swift.String, transport: Swift.String = "apns", callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func handleRegularOpen(pushToken: Swift.String? = nil, authorizationStatus: UserNotifications.UNAuthorizationStatus)
+  #endif
+  @objc final public func handleForegroundPush(response: UserNotifications.UNNotificationResponse, authorizationStatus: UserNotifications.UNAuthorizationStatus)
+  @objc final public func handlePushOpen(response: UserNotifications.UNNotificationResponse, authorizationStatus: UserNotifications.UNAuthorizationStatus)
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func consumeDeepLink() -> Foundation.URL?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optInMarketingSubscriptionWithEmail:phone:callback:) final public func optInMarketingSubscription(email: Swift.String? = nil, phone: Swift.String? = nil, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optInMarketingSubscriptionWithEmail:callback:) final public func optInMarketingSubscription(email: Swift.String, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optInMarketingSubscriptionWithPhone:callback:) final public func optInMarketingSubscription(phone: Swift.String, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optOutMarketingSubscriptionWithEmail:phone:callback:) final public func optOutMarketingSubscription(email: Swift.String? = nil, phone: Swift.String? = nil, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optOutMarketingSubscriptionWithEmail:callback:) final public func optOutMarketingSubscription(email: Swift.String, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(optOutMarketingSubscriptionWithPhone:callback:) final public func optOutMarketingSubscription(phone: Swift.String, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(updateUserWithEmail:phone:callback:) final public func updateUser(email: Swift.String? = nil, phone: Swift.String? = nil, callback: ATTNSDKFramework.ATTNAPICallback? = nil)
+  #endif
+  @objc deinit
+}
+extension ATTNSDKFramework.ATTNSDKMode : Swift.Equatable {}
+extension ATTNSDKFramework.ATTNSDKMode : Swift.Hashable {}
+extension ATTNSDKFramework.ATTNSDKMode : Swift.RawRepresentable {}
+extension ATTNSDKFramework.ATTNEventType : Swift.Equatable {}
+extension ATTNSDKFramework.ATTNEventType : Swift.Hashable {}
+extension ATTNSDKFramework.ATTNEventType : Swift.RawRepresentable {}
+extension ATTNSDKFramework.ATTNError : Swift.Equatable {}
+extension ATTNSDKFramework.ATTNError : Swift.Hashable {}
+extension ATTNSDKFramework.ATTNSDKError : Swift.Equatable {}
+extension ATTNSDKFramework.ATTNSDKError : Swift.Hashable {}
